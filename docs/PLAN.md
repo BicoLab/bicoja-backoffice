@@ -19,7 +19,7 @@
 - Valores: `R$ 1.234,56` (`Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`); datas `dd/MM/aaaa` e horas `HH'h'mm` no fuso `America/Cuiaba`.
 - Configuração: `VITE_API_MODE` (`mock` ou `http`, padrão `mock`), `VITE_API_URL` (padrão `http://localhost:8080/api`). O servidor de desenvolvimento roda em `http://localhost:5173` (a origem liberada no CORS do backend).
 - O token fica no `sessionStorage` (chave `bj-admin-token`), não no `localStorage`.
-- **Git (regra do Rafael):** trabalhar num branch criado a partir de `development`; todo passo "Commit" significa mostrar ao Rafael os arquivos e a mensagem e só fazer o commit depois do OK dele; push e pull request também só com o OK dele, com base `development`.
+- **Git (fluxo do Rafael para a BicoLab):** cada tarefa tem seu próprio branch, criado a partir de `development` (por exemplo `feat/03-documents`), com o commit da tarefa. O branch entra em `development` (`git merge --no-ff`), os testes rodam em `development` e, com tudo passando, `development` entra em `main`, que é a versão de release. Os pushes vão para a BicoLab. Integração com API externa (pagamento de verdade, Serpro, SMS etc.) só quando o Rafael avisar.
 - Depois de cada tarefa com tela: abrir no navegador (Playwright MCP) com `npm run dev`, exercitar a mudança e tirar uma captura, como pede o CLAUDE.md do Rafael.
 
 ## Pontos de atenção na revisão
