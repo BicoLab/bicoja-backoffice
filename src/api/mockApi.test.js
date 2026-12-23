@@ -41,7 +41,7 @@ describe('mockApi', () => {
     expect(page.content.length).toBeGreaterThan(0)
     for (const u of page.content) {
       expect(u.status).toBe('PENDING_REVIEW')
-      expect(Object.keys(u).sort()).toEqual(['age', 'canWork', 'cpf', 'createdAt', 'documentsSentAt', 'id', 'name', 'neighborhood', 'status'])
+      expect(Object.keys(u).sort()).toEqual(['age', 'asClient', 'asProfessional', 'canWork', 'completedJobs', 'cpf', 'createdAt', 'documentType', 'documentsSentAt', 'id', 'name', 'neighborhood', 'skills', 'status', 'suspended', 'suspension'])
     }
   })
 

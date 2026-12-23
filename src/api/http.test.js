@@ -86,7 +86,7 @@ describe('http', () => {
   })
 
   it('http_getBlob_returnsBlob', async () => {
-    const { http } = setup({ response: new Response(new Blob(['img'], { type: 'image/jpeg' }), { status: 200 }) })
+    const { http } = setup({ response: new Response('img', { status: 200, headers: { 'Content-Type': 'image/jpeg' } }) })
     const blob = await http.getBlob('/files/documentos/a.jpg')
     expect(blob.size).toBe(3)
   })
