@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-O painel abre em `http://localhost:5173`.
+O painel abre em `http://localhost:5173`. Com a API simulada, entre com `admin@bicoja.dev` e a senha `senha-demo-123`.
 
 ## Testes e build
 
@@ -42,4 +42,5 @@ O contrato da API está em `BicoLab/backend`, arquivo `docs/API.md`. O plano de 
 - `src/ds/`: o `ds.css` do design system e os componentes React que usam as mesmas classes (modal, gaveta, avisos, chip, estado vazio). O `ds.js` não é usado.
 - `src/layout/`: a casca do painel (menu lateral e topo).
 - `src/pages/`: uma pasta por tela.
+- `src/auth/`: a sessão do administrador (o token fica no `sessionStorage`) e a proteção das rotas.
 - `src/api/`: o objeto `api`, com a implementação real (`httpApi`) e a simulada (`mockApi`).
