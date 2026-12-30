@@ -40,6 +40,11 @@ export function cpfMasked(cpf) {
   return `•••.${digits.slice(3, 6)}.${digits.slice(6, 9)}-••`
 }
 
+export function phone(digits) {
+  const match = /^(\d{2})(\d{4,5})(\d{4})$/.exec(digits)
+  return match ? `(${match[1]}) ${match[2]}-${match[3]}` : digits
+}
+
 export function initials(name = '') {
   const words = name.trim().split(/\s+/).filter(Boolean)
   if (!words.length) return ''

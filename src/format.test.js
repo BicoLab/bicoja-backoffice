@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { age, cpfMasked, date, dateTime, money } from './format'
+import { age, cpfMasked, date, dateTime, money, phone } from './format'
 
 describe('format', () => {
   it('money_formatsReais', () => {
@@ -26,5 +26,11 @@ describe('format', () => {
   it('cpfMasked_hidesFirstAndLastDigits', () => {
     expect(cpfMasked('52998224725')).toBe('•••.982.247-••')
     expect(cpfMasked('529.982.247-25')).toBe('•••.982.247-••')
+  })
+
+  it('phone_formatsMobileAndLandline', () => {
+    expect(phone('65992341188')).toBe('(65) 99234-1188')
+    expect(phone('6536241180')).toBe('(65) 3624-1180')
+    expect(phone('123')).toBe('123')
   })
 })

@@ -55,7 +55,7 @@ function buildUser(row) {
       fileKey: type === 'SELFIE' && extra.missingSelfie ? 'documentos/apagado.jpg' : `documentos/${slug}-${type.toLowerCase()}.jpg`,
       uploadedAt: sentAt,
     })),
-    documentsSentAt: extra.sentAt ?? null,
+    documentsSentAt: sentAt,
     asProfessional,
     asClient,
   }
