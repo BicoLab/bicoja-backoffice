@@ -8,3 +8,8 @@
 .barra > * { min-width: 0; max-width: 100%; }
 .sem-quebra { white-space: nowrap; }
 @media (max-width: 720px) { .tabela--empilha td > .cel { min-width: 0; text-align: right; } }
+
+/* Tela de entrar. */
+.entrar { width: 100%; max-width: 440px; margin: 0 auto; padding: var(--e8) var(--e4); }
+.entrar__cab { display: grid; gap: var(--e2); }
+.entrar__cab .logo { margin-bottom: var(--e4); }
