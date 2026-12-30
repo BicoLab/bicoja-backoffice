@@ -5,6 +5,10 @@ import { EmptyState } from './ds/EmptyState'
 import { AdminLayout } from './layout/AdminLayout'
 import { MENU } from './layout/menu'
 import { LoginPage } from './pages/login/LoginPage'
+import { SignupsPage } from './pages/signups/SignupsPage'
+
+// Telas prontas; as outras rotas do menu mostram "Tela em construção".
+const PAGES = { '/cadastros': SignupsPage }
 
 function Soon({ title }) {
   return (
@@ -39,9 +43,10 @@ export default function App() {
           </RequireAdmin>
         }
       >
-        {MENU.filter((item) => item.to).map((item) => (
-          <Route key={item.to} path={item.to} element={<Soon title={item.label} />} />
-        ))}
+        {MENU.filter((item) => item.to).map((item) => {
+          const Page = PAGES[item.to]
+          return <Route key={item.to} path={item.to} element={Page ? <Page /> : <Soon title={item.label} />} />
+        })}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
