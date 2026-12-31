@@ -6,9 +6,11 @@ import { AdminLayout } from './layout/AdminLayout'
 import { MENU } from './layout/menu'
 import { LoginPage } from './pages/login/LoginPage'
 import { SignupsPage } from './pages/signups/SignupsPage'
+import { SuspensionsPage } from './pages/suspensions/SuspensionsPage'
+import { UsersPage } from './pages/users/UsersPage'
 
 // Telas prontas; as outras rotas do menu mostram "Tela em construção".
-const PAGES = { '/cadastros': SignupsPage }
+const PAGES = { '/cadastros': SignupsPage, '/usuarios': UsersPage, '/suspensoes': SuspensionsPage }
 
 function Soon({ title }) {
   return (

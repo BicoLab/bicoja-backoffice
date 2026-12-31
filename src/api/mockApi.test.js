@@ -100,6 +100,14 @@ describe('mockApi', () => {
     expect(await api.suspensions()).toHaveLength(before)
   })
 
+  it('revokeSuspension_automatic_keepsReportOpenWithoutSuspension', async () => {
+    const api = await loggedIn()
+    const automatic = (await api.suspensions()).find((s) => s.origin === 'AUTOMATIC')
+    await api.revokeSuspension(automatic.id)
+    expect(await api.report('r-118')).toMatchObject({ status: 'OPEN', automaticSuspension: false })
+    expect((await api.pending()).automaticSuspensionsAwaitingDecision).toHaveLength(0)
+  })
+
   it('decideReport_closesReport', async () => {
     const api = await loggedIn()
     const open = (await api.reports({ status: 'OPEN' })).content

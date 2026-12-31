@@ -21,6 +21,10 @@
 .doc-img .ic { font-size: 40px; }
 .doc-img img { width: 100%; height: 100%; object-fit: contain; }
 
+/* Usuários: uma nota por linha; formulário com mais de um campo no modal. */
+.notas-lista > span { display: block; }
+.form-modal { display: grid; gap: var(--e4); }
+
 /* Tela de entrar. */
 .entrar { width: 100%; max-width: 440px; margin: 0 auto; padding: var(--e8) var(--e4); }
 .entrar__cab { display: grid; gap: var(--e2); }

@@ -3,39 +3,19 @@ import { useApi } from '../../api/ApiContext'
 import { useAsync } from '../../api/useAsync'
 import { AuthImage } from '../../ds/AuthImage'
 import { Chip } from '../../ds/Chip'
+import { AddressLines, DataRow } from '../../ds/DataRow'
 import { Drawer } from '../../ds/Drawer'
-import { EmptyState } from '../../ds/EmptyState'
 import { Icon } from '../../ds/Icon'
+import { LoadError } from '../../ds/LoadError'
+import { Person } from '../../ds/Person'
 import { useToast } from '../../ds/Toast'
-import { cpfMasked, date, initials, phone } from '../../format'
+import { cpfMasked, date, firstName, phone } from '../../format'
 import { RejectModal } from './RejectModal'
-import { MIN_AGE, SIGNUP_STATUS, firstName, profileLabel } from './signup'
+import { MIN_AGE, SIGNUP_STATUS, profileLabel } from './signup'
 
 function Photo({ document, label }) {
   if (!document) return <div className="doc-img">{label} não enviado</div>
   return <AuthImage key={document.fileKey} fileKey={document.fileKey} alt={label} />
-}
-
-function Address({ address }) {
-  const { street, number, complement, neighborhood, city, state, cep } = address
-  return (
-    <span>
-      {[street, number, complement].filter(Boolean).join(', ')}
-      <br />
-      {neighborhood}, {city}, {state}
-      <br />
-      CEP {cep}
-    </span>
-  )
-}
-
-function Row({ label, children }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>{children}</dd>
-    </div>
-  )
 }
 
 function SignupDetail({ user }) {
@@ -46,16 +26,9 @@ function SignupDetail({ user }) {
 
   return (
     <>
-      <div className="pessoa">
-        <span className="avatar avatar--56" aria-hidden="true">
-          {initials(user.name)}
-        </span>
-        <div>
-          <b>{user.name}</b>
-          <small>{profileLabel(user)}</small>
-        </div>
+      <Person name={user.name} detail={profileLabel(user)} large>
         <Chip tone={status.tone}>{status.label}</Chip>
-      </div>
+      </Person>
       {user.status === 'REJECTED' && (
         <div className="alerta alerta--at">
           <Icon name="undo" />
@@ -79,18 +52,18 @@ function SignupDetail({ user }) {
         <Photo document={selfie} label={selfie ? `Selfie de ${user.name}` : 'Selfie'} />
       </div>
       <dl className="dados">
-        <Row label="CPF">
+        <DataRow label="CPF">
           <span className="num">{cpfMasked(user.cpf)}</span>
-        </Row>
-        <Row label="Nascimento">
+        </DataRow>
+        <DataRow label="Nascimento">
           {date(user.birthDate)}, {user.age} anos
-        </Row>
-        <Row label="Celular">{phone(user.phone)}</Row>
-        <Row label="E-mail">{user.email}</Row>
-        <Row label="Endereço">
-          <Address address={user.address} />
-        </Row>
-        {user.skills.length > 0 && <Row label="Serviços">{user.skills.join(', ')}</Row>}
+        </DataRow>
+        <DataRow label="Celular">{phone(user.phone)}</DataRow>
+        <DataRow label="E-mail">{user.email}</DataRow>
+        <DataRow label="Endereço">
+          <AddressLines address={user.address} />
+        </DataRow>
+        {user.skills.length > 0 && <DataRow label="Serviços">{user.skills.join(', ')}</DataRow>}
       </dl>
       {user.status === 'PENDING_REVIEW' && (
         <p className="peq sec-tx">Compare o rosto da selfie com o do documento e confira se o nome e a data de nascimento batem com o cadastro.</p>
@@ -113,7 +86,7 @@ export function SignupDrawer({ userId, onClose, onReviewed }) {
     setFailure(null)
     try {
       await api.approveUser(userId)
-      toast.show(`Cadastro de ${firstName(user)} aprovado.`, 'ok')
+      toast.show(`Cadastro de ${firstName(user.name)} aprovado.`, 'ok')
       onReviewed()
     } catch (problem) {
       setFailure(problem.message)
@@ -122,7 +95,7 @@ export function SignupDrawer({ userId, onClose, onReviewed }) {
   }
 
   function handleRejected() {
-    toast.show(`Cadastro de ${firstName(user)} devolvido. A pessoa recebe o motivo.`, 'ok')
+    toast.show(`Cadastro de ${firstName(user.name)} devolvido. A pessoa recebe o motivo.`, 'ok')
     onReviewed()
   }
 
@@ -149,14 +122,8 @@ export function SignupDrawer({ userId, onClose, onReviewed }) {
           </div>
         )}
         {user && <SignupDetail user={user} />}
-        {loading && !user && <p className="sec-tx">Carregando…</p>}
-        {error && !loading && (
-          <EmptyState icon="cloud_off" title={error.message}>
-            <button type="button" className="btn btn--secundario" onClick={reload}>
-              Tentar de novo
-            </button>
-          </EmptyState>
-        )}
+        {!user && !error && <p className="sec-tx">Carregando…</p>}
+        {error && <LoadError error={error} loading={loading} onRetry={reload} />}
       </Drawer>
       {rejecting && <RejectModal user={user} onClose={() => setRejecting(false)} onRejected={handleRejected} />}
     </>
