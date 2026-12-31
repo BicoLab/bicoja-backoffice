@@ -10,4 +10,3 @@ export const SIGNUP_STATUS = {
 }
 
 export const profileLabel = (user) => (user.canWork ? 'Trabalha' : 'Só contrata')
-export const firstName = (user) => user.name.split(' ')[0]

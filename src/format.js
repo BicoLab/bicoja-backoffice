@@ -51,3 +51,8 @@ export function initials(name = '') {
   const last = words.length > 1 ? words[words.length - 1][0] : ''
   return (words[0][0] + last).toUpperCase()
 }
+
+export const firstName = (name) => name.split(' ')[0]
+
+// Nota com uma casa: 4.9 vira "4,9".
+export const stars = (average) => average.toFixed(1).replace('.', ',')

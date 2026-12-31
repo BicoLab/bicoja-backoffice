@@ -3,8 +3,10 @@ import { useApi } from '../../api/ApiContext'
 import { useAsync } from '../../api/useAsync'
 import { Chip } from '../../ds/Chip'
 import { EmptyState } from '../../ds/EmptyState'
+import { LoadError } from '../../ds/LoadError'
 import { Pager } from '../../ds/Pager'
-import { dateTime, initials } from '../../format'
+import { Person } from '../../ds/Person'
+import { dateTime } from '../../format'
 import { SignupDrawer } from './SignupDrawer'
 import { SIGNUP_STATUS, profileLabel } from './signup'
 
@@ -21,15 +23,7 @@ function SignupRow({ user, onOpen }) {
   return (
     <tr>
       <td data-label="">
-        <div className="pessoa">
-          <span className="avatar" aria-hidden="true">
-            {initials(user.name)}
-          </span>
-          <div>
-            <b>{user.name}</b>
-            <small>{user.neighborhood}</small>
-          </div>
-        </div>
+        <Person name={user.name} detail={user.neighborhood} />
       </td>
       <td data-label="Perfil">{profileLabel(user)}</td>
       <td data-label="Documento">{user.documentType ? `${user.documentType} e selfie` : 'Não enviado'}</td>
@@ -113,13 +107,7 @@ export function SignupsPage() {
           ))}
         </div>
       </div>
-      {list.error && (
-        <EmptyState icon="cloud_off" title={list.error.message}>
-          <button type="button" className="btn btn--secundario" disabled={list.loading} onClick={reload}>
-            Tentar de novo
-          </button>
-        </EmptyState>
-      )}
+      {list.error && <LoadError error={list.error} loading={list.loading} onRetry={reload} />}
       {!list.data && !list.error && <p className="sec-tx">Carregando…</p>}
       {list.data && (
         <>

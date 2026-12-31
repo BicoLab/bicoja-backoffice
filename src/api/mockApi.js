@@ -189,7 +189,9 @@ export function mockApi(state, { getToken = () => 'mock-token' } = {}) {
     },
     async revokeSuspension(id) {
       guard()
-      find(state.suspensions, id)
+      const { reportId } = find(state.suspensions, id)
+      // A denúncia que gerou a suspensão continua aberta, mas o denunciado já não está suspenso.
+      if (reportId) find(state.reports, reportId).automaticSuspension = false
       state.suspensions = state.suspensions.filter((s) => s.id !== id)
       return null
     },

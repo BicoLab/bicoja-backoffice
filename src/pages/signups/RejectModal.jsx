@@ -1,10 +1,8 @@
 import { useRef, useState } from 'react'
 import { useApi } from '../../api/ApiContext'
-import { Icon } from '../../ds/Icon'
 import { Modal } from '../../ds/Modal'
-import { firstName } from './signup'
-
-const REASON_REQUIRED = 'Escreva o motivo. A pessoa recebe esse texto.'
+import { REASON_REQUIRED, ReasonField } from '../../ds/ReasonField'
+import { firstName } from '../../format'
 
 export function RejectModal({ user, onClose, onRejected }) {
   const api = useApi()
@@ -48,27 +46,9 @@ export function RejectModal({ user, onClose, onRejected }) {
         </>
       }
     >
-      <p>{firstName(user)} recebe o motivo, corrige e envia de novo.</p>
+      <p>{firstName(user.name)} recebe o motivo, corrige e envia de novo.</p>
       <form id="devolver" onSubmit={handleSubmit} noValidate>
-        <div className={error ? 'campo campo--erro' : 'campo'}>
-          <label htmlFor="motivo">Motivo</label>
-          <span className="campo__ctl">
-            <textarea
-              id="motivo"
-              ref={reasonRef}
-              maxLength={500}
-              placeholder="Ex.: a foto do documento está cortada"
-              aria-invalid={Boolean(error)}
-              aria-describedby={error ? 'motivo-erro' : undefined}
-            />
-          </span>
-          {error && (
-            <span className="campo__msg" id="motivo-erro">
-              <Icon name="error" />
-              {error}
-            </span>
-          )}
-        </div>
+        <ReasonField inputRef={reasonRef} error={error} placeholder="Ex.: a foto do documento está cortada" />
       </form>
     </Modal>
   )
