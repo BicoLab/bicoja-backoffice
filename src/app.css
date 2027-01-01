@@ -25,6 +25,15 @@
 .notas-lista > span { display: block; }
 .form-modal { display: grid; gap: var(--e4); }
 
+/* Denúncias: chips lado a lado, relato e decisões em coluna na gaveta (painel-admin.html). */
+.chips { display: flex; flex-wrap: wrap; gap: var(--e2); }
+.secao h3 { font-size: var(--t-lg); }
+.relato { margin: 0; padding-left: var(--e3); border-left: 3px solid var(--borda-campo); }
+.decisoes { display: grid; gap: var(--e3); }
+/* Radio sem nenhuma escolha no grupo conta como :indeterminate, que o ds.css pinta como marcado. */
+.marca--opcao input:indeterminate + .marca__caixa { background: var(--sup); border-color: var(--borda-campo); }
+.marca--opcao input:indeterminate + .marca__caixa::after { opacity: 0; }
+
 /* Tela de entrar. */
 .entrar { width: 100%; max-width: 440px; margin: 0 auto; padding: var(--e8) var(--e4); }
 .entrar__cab { display: grid; gap: var(--e2); }
